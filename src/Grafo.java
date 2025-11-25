@@ -123,21 +123,20 @@ public class Grafo {
         
         return adjacencias;
     }
-    
+
+    // Verifica se é conexo
     public boolean isConexo() {
+        // usa DFS, se visitar todos os vértices é conexo
         if (vertices.isEmpty()) return true;
         
         Map<Integer, List<Integer>> adjacencias = construirListaAdjacencias();
         Set<Integer> visitados = new HashSet<>();
         
         int inicio = vertices.keySet().iterator().next();
-        
-        // DFS
         dfs(inicio, adjacencias, visitados);
-        // se visitou todos os vértices, é conexo
         return visitados.size() == vertices.size();
     }
-
+    // dfs SEM componentes
     private void dfs(int vertice, Map<Integer, List<Integer>> adjacencias, Set<Integer> visitados) {
         visitados.add(vertice);
         
@@ -147,8 +146,9 @@ public class Grafo {
             }
         }
     }
-    
 
+    
+    // Mostra componentes
     public List<Set<Integer>> obterComponentes() {
         List<Set<Integer>> componentes = new ArrayList<>();
         Map<Integer, List<Integer>> adjacencias = construirListaAdjacencias();
@@ -164,7 +164,7 @@ public class Grafo {
         
         return componentes;
     }
-    
+    // dfs COM componentes
     private void dfs(int vertice, Map<Integer, List<Integer>> adjacencias, 
                      Set<Integer> componente, Set<Integer> visitados) {
         visitados.add(vertice);
@@ -176,7 +176,8 @@ public class Grafo {
             }
         }
     }
-    
+
+    // Verifica se é euleriano
     public boolean isEuleriano() {
         if (!isConexo()) return false;
         
@@ -220,7 +221,8 @@ public class Grafo {
         
         return true;
     }
-    
+
+    // Verifica se é ciclico
     public boolean isCiclico() {
         if (direcionado) {
             return isCiclicoDirecionado();
@@ -228,10 +230,7 @@ public class Grafo {
             return isCiclicoNaoDirecionado();
         }
     }
-    
-    /**
-     * Verifica se grafo direcionado tem ciclo usando DFS
-     */
+
     private boolean isCiclicoDirecionado() {
         Map<Integer, List<Integer>> adjacencias = construirListaAdjacencias();
         Set<Integer> visitados = new HashSet<>();
@@ -247,10 +246,7 @@ public class Grafo {
         
         return false;
     }
-    
-    /**
-     * DFS para detectar ciclo em grafo direcionado
-     */
+    // dfs para direcionado
     private boolean detectarCicloDirecionado(int vertice, Map<Integer, List<Integer>> adjacencias,
                                               Set<Integer> visitados, Set<Integer> pilhaRecursao) {
         visitados.add(vertice);
@@ -269,10 +265,12 @@ public class Grafo {
         pilhaRecursao.remove(vertice);
         return false;
     }
-    
-    /**
-     * Verifica se grafo não-direcionado tem ciclo usando DFS
-     */
+
+
+
+
+
+    // usa dfs para verificar se é ciclico
     private boolean isCiclicoNaoDirecionado() {
         Map<Integer, List<Integer>> adjacencias = construirListaAdjacencias();
         Set<Integer> visitados = new HashSet<>();
@@ -288,9 +286,7 @@ public class Grafo {
         return false;
     }
     
-    /**
-     * DFS para detectar ciclo em grafo não-direcionado
-     */
+    // dfs para não direcionado
     private boolean detectarCicloNaoDirecionado(int vertice, int pai, 
                                                  Map<Integer, List<Integer>> adjacencias,
                                                  Set<Integer> visitados) {
@@ -308,7 +304,8 @@ public class Grafo {
         
         return false;
     }
-    
+
+    // algoritmo de Dijkstra usando priority queue
     private Map<Integer, Double> dijkstra(int origem) {
         Map<Integer, Double> distancias = new HashMap<>();
         PriorityQueue<Par> fila = new PriorityQueue<>(Comparator.comparingDouble(p -> p.distancia));
@@ -380,7 +377,7 @@ public class Grafo {
         
         return centralidades;
     }
-    
+
     public Map<Integer, Double> calcularCentralidadeIntermediacao() {
         Map<Integer, Double> centralidades = new HashMap<>();
         
@@ -480,14 +477,12 @@ public class Grafo {
         return centralidades;
     }
     
-    /**
-     * (1.0 ponto) Gera um grafo aleatório
-     */
+    // Gerador de grafo
     public static Grafo gerarGrafoAleatorio(int numVertices, int numArestas, boolean conexo) {
         Random random = new Random();
         Grafo grafo = new Grafo(false);
         
-        // Criar vértices
+        // Cria vértices
         for (int i = 1; i <= numVertices; i++) {
             grafo.adicionarVertice(i, "Vertice " + i);
         }
@@ -548,10 +543,7 @@ public class Grafo {
         
         return grafo;
     }
-    
-    /**
-     * Retorna informações sobre o grafo
-     */
+
     public void imprimirInformacoes() {
         System.out.println("\n=== Informações do Grafo ===");
         System.out.println("Tipo: " + (direcionado ? "Direcionado" : "Não-direcionado"));
@@ -571,21 +563,13 @@ public class Grafo {
         System.out.println("Cíclico: " + (isCiclico() ? "Sim" : "Não"));
     }
     
-    public Map<Integer, Vertice> getVertices() {
-        return vertices;
-    }
-    
-    public List<Aresta> getArestas() {
-        return arestas;
-    }
-    
-    /**
-     * Classe auxiliar para representar um par (vértice, distância)
-     */
+    public Map<Integer, Vertice> getVertices() {return vertices;}
+    public List<Aresta> getArestas() {return arestas;}
+
     private static class Par {
         int vertice;
         double distancia;
-        
+
         Par(int vertice, double distancia) {
             this.vertice = vertice;
             this.distancia = distancia;

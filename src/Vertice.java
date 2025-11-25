@@ -1,6 +1,3 @@
-/**
- * Classe que representa um vértice do grafo
- */
 public class Vertice {
     private int id;
     private String rotulo;
@@ -10,17 +7,9 @@ public class Vertice {
         this.rotulo = rotulo;
     }
     
-    public int getId() {
-        return id;
-    }
-    
-    public String getRotulo() {
-        return rotulo;
-    }
-    
-    public void setRotulo(String rotulo) {
-        this.rotulo = rotulo;
-    }
+    public int getId() {return id;}
+    public String getRotulo() {return rotulo;}
+    public void setRotulo(String rotulo) {this.rotulo = rotulo;}
     
     @Override
     public String toString() {
